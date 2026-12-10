@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapiCredit - Iniciar Sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body class="fondo-login">
+
+  <main class="contenedor-login">
+    <div class="tarjeta-login">
+      <div class="logo-empresa">
+        <div class="icono-logo">RC</div>
+        <div>
+          <h1>RapiCredit</h1>
+          <p class="slogan">Tu crédito 100% digital, rápido y sin sucursales físicas</p>
+        </div>
+      </div>
+
+      <h2>Acceso al Sistema</h2>
+      <p class="subtitulo">Ingresa tus credenciales para gestionar solicitudes</p>
+
+      <form id="formLogin">
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" placeholder="Ingresa tu usuario" required>
+        </div>
+
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" placeholder="Ingresa tu contraseña" required>
+        </div>
+
+        <p id="mensajeError" class="mensaje-error oculto">
+          Usuario o contraseña incorrectos. Intenta de nuevo.
+        </p>
+
+        <button type="submit" class="btn-principal btn-ancho">Ingresar</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="../JS/codigo.js"></script>
+</body>
+</html>

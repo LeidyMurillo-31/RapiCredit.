@@ -1,0 +1,422 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f3f6fa;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* --- Estilos del Login --- */
+.fondo-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
+  padding: 20px;
+}
+
+.contenedor-login {
+  width: 100%;
+  max-width: 430px;
+}
+
+.tarjeta-login {
+  background-color: #ffffff;
+  padding: 35px 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.logo-empresa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.icono-logo {
+  width: 50px;
+  height: 50px;
+  background-color: #0d9488;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icono-logo.pequeno {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.logo-empresa h1 {
+  font-size: 1.55rem;
+  color: #0f2942;
+  line-height: 1.2;
+}
+
+.slogan {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tarjeta-login h2 {
+  font-size: 1.2rem;
+  color: #0f2942;
+}
+
+.subtitulo {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+/* --- Formularios y botones --- */
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #334155;
+}
+
+.campo input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  transition: border-color 0.2s;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: #0d9488;
+}
+
+.btn-principal {
+  background-color: #0d9488;
+  color: #ffffff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-principal:hover {
+  background-color: #0f766e;
+}
+
+.btn-ancho {
+  width: 100%;
+}
+
+.mensaje-error {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 14px;
+}
+
+/* --- Barra de navegación superior (3 pestañas) --- */
+.barra-superior {
+  background-color: #0f2942;
+  color: #ffffff;
+  padding: 14px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.marca-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nombre-marca {
+  display: block;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.marca-nav small {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.menu-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pestana {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pestana:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.pestana.activa {
+  background-color: #0d9488;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pestana-salir {
+  background-color: rgba(220, 38, 38, 0.25);
+  color: #fecaca;
+}
+
+.pestana-salir:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* --- Contenido principal --- */
+.contenido-principal {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Pestaña 1: Quiénes somos */
+.banner-empresa {
+  background: linear-gradient(120deg, #0f2942, #155e75);
+  color: #ffffff;
+  padding: 35px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+
+.banner-empresa h2 {
+  font-size: 1.65rem;
+  margin-bottom: 10px;
+}
+
+.banner-empresa p {
+  max-width: 720px;
+  color: #e2e8f0;
+  margin-bottom: 20px;
+}
+
+.btn-youtube {
+  display: inline-block;
+  background-color: #dc2626;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.btn-youtube:hover {
+  background-color: #b91c1c;
+}
+
+.tarjetas-corporativas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta-info, .tarjeta-modulo {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(15, 41, 66, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.tarjeta-info h3 {
+  color: #0d9488;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.tarjeta-info p {
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+/* Pestaña 2: Formulario y tabla */
+.distribucion-credito {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .distribucion-credito {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tarjeta-modulo h2 {
+  font-size: 1.25rem;
+  color: #0f2942;
+  margin-bottom: 6px;
+}
+
+.texto-ayuda {
+  font-size: 0.86rem;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fila-triple {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .fila-doble, .fila-triple {
+    grid-template-columns: 1fr;
+  }
+}
+
+.caja-salarios {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.caja-salarios h4 {
+  font-size: 0.9rem;
+  color: #0f2942;
+  margin-bottom: 10px;
+}
+
+.caja-resultado {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.aprobado {
+  background-color: #d1fae5;
+  border: 1px solid #10b981;
+  color: #065f46;
+}
+
+.rechazado {
+  background-color: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}
+
+.encabezado-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.etiqueta-total {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.contenedor-tabla {
+  overflow-x: auto;
+}
+
+.tabla-clientes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.tabla-clientes th, .tabla-clientes td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.tabla-clientes th {
+  background-color: #f8fafc;
+  color: #0f2942;
+  font-weight: 600;
+}
+
+.fila-vacia {
+  text-align: center !important;
+  color: #94a3b8;
+  padding: 20px !important;
+}
+
+.badge-aprobado {
+  background-color: #d1fae5;
+  color: #065f46;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+
+.badge-rechazado {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.76rem;
+}

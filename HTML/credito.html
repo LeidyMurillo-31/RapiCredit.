@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapiCredit - Gestión de Préstamos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+
+  <!-- Barra superior con las 3 pestañas -->
+  <header class="barra-superior">
+    <div class="marca-nav">
+      <div class="icono-logo pequeno">RC</div>
+      <div>
+        <span class="nombre-marca">RapiCredit</span>
+        <small>Préstamos en línea sin sucursal física</small>
+      </div>
+    </div>
+
+    <nav class="menu-pestanas">
+      <button type="button" id="btnTabQuienes" class="pestana activa" onclick="mostrarPestana('seccionQuienes', this)">
+        Quiénes somos
+      </button>
+      <button type="button" id="btnTabPrestamo" class="pestana" onclick="mostrarPestana('seccionPrestamo', this)">
+        Solicitud de préstamo
+      </button>
+      <button type="button" id="btnCerrarSesion" class="pestana pestana-salir" onclick="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </nav>
+  </header>
+
+  <main class="contenido-principal">
+
+    <!-- Pestaña 1: Quiénes somos -->
+    <section id="seccionQuienes" class="panel-contenido">
+      <div class="banner-empresa">
+        <h2>Bienvenidos a RapiCredit Colombia</h2>
+        <p>
+          Somos una plataforma financiera 100% virtual dedicada a otorgar préstamos personales
+          de manera ágil, segura y sin necesidad de acudir a una oficina física.
+        </p>
+        <a href="https://youtu.be/hDYVQ0n-bCY?si=ryk-70_pIpjGzMC7" target="_blank" rel="noopener noreferrer" class="btn-youtube">
+           Ver video corporativo en YouTube
+        </a>
+      </div>
+
+      <div class="tarjetas-corporativas">
+        <div class="tarjeta-info">
+          <h3>Misión</h3>
+          <p>
+            Facilitar el acceso a créditos inmediatos de forma 100% digital, brindando soluciones
+            financieras transparentes, rápidas y sin trámites presenciales para todos los colombianos.
+          </p>
+        </div>
+
+        <div class="tarjeta-info">
+          <h3>Visión</h3>
+          <p>
+            Ser la empresa líder en préstamos digitales en Colombia, destacándonos por nuestra
+            innovación tecnológica, confianza y atención remota sin sucursales físicas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pestaña 2: Formulario de cliente y vectores -->
+    <section id="seccionPrestamo" class="panel-contenido oculto">
+      <div class="distribucion-credito">
+
+        <!-- Formulario -->
+        <div class="tarjeta-modulo">
+          <h2>Registro y Estudio de Crédito</h2>
+          <p class="texto-ayuda">
+            Completa los datos del cliente y sus últimos 3 salarios en pesos colombianos.
+            Si el promedio supera <strong>$3.000.000</strong>, el préstamo será aprobado.
+          </p>
+
+          <form id="formCredito">
+            <div class="campo">
+              <label for="primerNombre">Primer nombre</label>
+              <input type="text" id="primerNombre" placeholder="Ej. Laura" required>
+            </div>
+
+            <div class="fila-doble">
+              <div class="campo">
+                <label for="fechaNacimiento">Fecha de nacimiento</label>
+                <input type="date" id="fechaNacimiento" required>
+              </div>
+
+              <div class="campo">
+                <label for="profesion">Profesión</label>
+                <input type="text" id="profesion" placeholder="Ej. Contadora" required>
+              </div>
+            </div>
+
+            <div class="caja-salarios">
+              <h4>Últimos 3 salarios (COP)</h4>
+              <div class="fila-triple">
+                <div class="campo">
+                  <label for="salario1">Salario 1 ($)</label>
+                  <input type="number" id="salario1" min="0" placeholder="3200000" required>
+                </div>
+                <div class="campo">
+                  <label for="salario2">Salario 2 ($)</label>
+                  <input type="number" id="salario2" min="0" placeholder="3400000" required>
+                </div>
+                <div class="campo">
+                  <label for="salario3">Salario 3 ($)</label>
+                  <input type="number" id="salario3" min="0" placeholder="3100000" required>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="btnGuardar" class="btn-principal btn-ancho">
+              Guardar
+            </button>
+          </form>
+
+          <div id="resultadoCredito" class="caja-resultado oculto"></div>
+        </div>
+
+        <!-- Tabla alimentada por los 4 vectores -->
+        <div class="tarjeta-modulo">
+          <div class="encabezado-tabla">
+            <h2>Clientes Registrados</h2>
+            <span id="totalRegistros" class="etiqueta-total">0 guardados</span>
+          </div>
+          <p class="texto-ayuda">
+            Información almacenada en los 4 vectores del sistema.
+          </p>
+
+          <div class="contenedor-tabla">
+            <table class="tabla-clientes">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Nacimiento</th>
+                  <th>Profesión</th>
+                  <th>Promedio Salarial</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTablaClientes">
+                <tr>
+                  <td colspan="5" class="fila-vacia">No hay clientes registrados todavía.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../JS/codigo.js"></script>
+</body>
+</html>

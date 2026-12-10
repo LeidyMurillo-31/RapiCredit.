@@ -1,0 +1,14 @@
+{
+  "name": "proyecto-prestamos",
+  "version": "1.0.0",
+  "description": "Sistema web de gestión de préstamos sin sucursal física",
+  "main": "JS/servidor.js",
+  "scripts": {
+    "start": "node JS/servidor.js",
+    "test": "node --test test/pruebas.test.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
